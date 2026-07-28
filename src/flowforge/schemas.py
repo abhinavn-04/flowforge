@@ -18,7 +18,15 @@ class JobRead(BaseModel):
     status: JobStatus
     attempts: int
     max_attempts: int
+    result: dict | None
     created_at: datetime | None
 
     model_config = {"from_attributes": True}
 
+
+class JobEventRead(BaseModel):
+    event_type: str
+    detail: str
+    created_at: datetime | None
+
+    model_config = {"from_attributes": True}

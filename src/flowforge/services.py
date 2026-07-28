@@ -32,3 +32,16 @@ def submit_job(session: Session, request: JobCreate) -> tuple[Job, bool]:
     session.refresh(job)
     return job, True
 
+
+def get_job(session: Session, job_id: str) -> Job | None:
+    return session.get(Job, job_id)
+
+
+def get_job_events(session: Session, job_id: str) -> list[JobEvent]:
+    return list(
+        session.scalars(
+            select(JobEvent)
+            .where(JobEvent.job_id == job_id)
+            .order_by(JobEvent.id)
+        )
+    )
