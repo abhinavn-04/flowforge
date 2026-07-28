@@ -29,9 +29,28 @@ Client -> FastAPI API -> SQLite/PostgreSQL job store
 
 ## Local development
 
-Setup instructions will be added with the first runnable API commit.
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/python -m pip install --group dev
+.venv/bin/uvicorn flowforge.main:app --reload
+```
+
+Open `http://127.0.0.1:8000/docs` for interactive API documentation.
+
+Submit a job:
+
+```bash
+curl -X POST http://127.0.0.1:8000/v1/jobs \
+  -H 'content-type: application/json' \
+  -d '{
+    "task_type": "send_email",
+    "payload": {"recipient": "user@example.com"},
+    "idempotency_key": "demo-email-001",
+    "max_attempts": 3
+  }'
+```
 
 ## Project roadmap
 
 See [ROADMAP.md](ROADMAP.md) for the commit-sized implementation plan.
-
