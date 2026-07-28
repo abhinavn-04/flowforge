@@ -54,3 +54,28 @@ curl -X POST http://127.0.0.1:8000/v1/jobs \
 ## Project roadmap
 
 See [ROADMAP.md](ROADMAP.md) for the commit-sized implementation plan.
+
+## Run with Docker
+
+```bash
+docker compose up --build api
+```
+
+In a second terminal, process one queued job:
+
+```bash
+docker compose run --rm worker
+```
+
+The Compose environment persists SQLite data in a named Docker volume. The
+current SQLite implementation intentionally supports one worker at a time;
+multi-worker operation is a planned PostgreSQL evolution.
+
+## API lifecycle
+
+1. `POST /v1/jobs` accepts a request with an idempotency key.
+2. Repeating the same key returns the original job rather than creating another.
+3. `python -m flowforge.worker --once` claims one queued job and records every
+   state transition as an event.
+4. `GET /v1/jobs/{job_id}` and `GET /v1/jobs/{job_id}/events` expose state and
+   an audit timeline.

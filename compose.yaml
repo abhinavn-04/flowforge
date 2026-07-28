@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - flowforge-data:/app/data
+    environment:
+      FLOWFORGE_DATABASE_URL: sqlite:////app/data/flowforge.db
+
+  worker:
+    build: .
+    command: ["python", "-m", "flowforge.worker", "--once"]
+    volumes:
+      - flowforge-data:/app/data
+    environment:
+      FLOWFORGE_DATABASE_URL: sqlite:////app/data/flowforge.db
+
+volumes:
+  flowforge-data:
+

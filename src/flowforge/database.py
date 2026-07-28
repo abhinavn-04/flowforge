@@ -1,9 +1,10 @@
 from collections.abc import Generator
+import os
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
-DATABASE_URL = "sqlite:///./flowforge.db"
+DATABASE_URL = os.getenv("FLOWFORGE_DATABASE_URL", "sqlite:///./flowforge.db")
 
 engine = create_engine(
     DATABASE_URL,
@@ -22,4 +23,3 @@ def get_session() -> Generator[Session, None, None]:
         yield session
     finally:
         session.close()
-
